@@ -117,7 +117,7 @@ const C = [
 const byId = Object.fromEntries(C.map(c => [c[0], c]));
 const P = ['Confiante','Elegante','Acolhedora','Sofisticada','Serena','Marcante','Criativa','Leve'];
 
-const S = {nome:'', atrai:[], usa:[], evita:[], perc:[], r1:'', r2:'', futura:[], porque:''};
+const S = {nome:'', tel:'', atrai:[], usa:[], evita:[], perc:[], r1:'', r2:'', futura:[], porque:''};
 const steps = [
   {k:'intro'},
   {k:'atrai', type:'sw', max:3, t:'Quais cores te atraem hoje?', h:'Sem pensar em regras ou combinações. Escolha até 3 cores que chamam o seu olhar agora.'},
@@ -153,6 +153,7 @@ function summary(){
   L.push('Olá, Luciana! Fiz o Diário das Cores.');
   L.push('');
   if (S.nome.trim()) L.push('Nome: ' + S.nome.trim());
+  if (S.tel.trim()) L.push('WhatsApp: ' + S.tel.trim());
   L.push('Cores que me atraem: ' + names(S.atrai));
   L.push('Cores que mais uso: ' + names(S.usa));
   L.push('Cor que evito: ' + names(S.evita));
@@ -222,7 +223,10 @@ function render(){
       <p>As cores que escolhemos contam muito sobre quem somos, sobre o que mostramos e sobre o que ainda guardamos. Responda com sinceridade: aqui não existe resposta certa.</p>
       <label class="q" for="nome">Como posso te chamar?</label>
       <input type="text" id="nome" autocomplete="given-name" placeholder="Seu primeiro nome" value="${esc(S.nome)}">
-      <div class="nav"><button class="btn full" data-a="next">Começar</button></div></div>`;
+      <label class="q" for="tel">Seu WhatsApp com DDD</label>
+      <input type="tel" id="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" value="${esc(S.tel)}">
+      <p class="hint" style="margin:8px 0 0;font-size:14px">Usado apenas pela equipe da Luciana Rossetto para falar com você sobre o seu diário.</p>
+      <div class="nav"><button class="btn full" data-a="next">Começar</button></div><div class="msg" id="msg"></div></div>`;
   } else if (s.type === 'sw') {
     h = `<div class="fade">${head()}<h2>${s.t}</h2><p class="hint">${s.h}</p>
       <div class="grid">${C.map(c => `<button class="sw" data-v="${c[0]}" aria-pressed="${S[s.k].includes(c[0])}"><b style="background:${c[2]}"></b>${c[1]}</button>`).join('')}</div>
@@ -250,7 +254,7 @@ function render(){
 
 app.addEventListener('input', e => {
   const id = e.target.id;
-  if (id === 'nome' || id === 'r1' || id === 'r2' || id === 'porque') S[id] = e.target.value;
+  if (id === 'nome' || id === 'tel' || id === 'r1' || id === 'r2' || id === 'porque') S[id] = e.target.value;
 });
 
 app.addEventListener('click', e => {
@@ -268,6 +272,10 @@ app.addEventListener('click', e => {
     return;
   }
   const a = b.dataset.a;
+  if (a === 'next' && s.k === 'intro') {
+    const d = S.tel.replace(/\D/g, '');
+    if (d.length < 10 || d.length > 13) { msg('Informe o seu WhatsApp com DDD para continuar.'); const t = document.getElementById('tel'); if (t) t.focus(); return; }
+  }
   if (a === 'next' && valid()) { i++; render(); }
   else if (a === 'back' && i > 0) { i--; render(); }
   else if (a === 'restart') { Object.assign(S, {atrai:[], usa:[], evita:[], perc:[], r1:'', r2:'', futura:[], porque:''}); i = 1; render(); }
