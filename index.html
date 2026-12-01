@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diário das Cores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedora, elegante, intimista, voz da Luciana Rossetto
+IDEA: um caderno de amostras de tecido; cada cor é um retalho que ela separa para si
+PICTURE: o próprio exercício, com amostras grandes e tocáveis
+COLOUR and TYPE: vinho #6E2337, nude, bege e branco suave do manual da marca; Raleway + Source Sans 3
+LAYOUT: uma coluna calma, uma etapa por tela, pensada para o celular (stories) */
+:root{color-scheme:light dark;--bg:light-dark(#FAF7F2,#22101A);--card:light-dark(#FFFFFF,#2E1622);--ink:light-dark(#2B2426,#F3E8DC);--soft:light-dark(#6B5D60,#C9B7AE);--wine:light-dark(#6E2337,#E7AFC0);--wineBg:#6E2337;--gold:#D9B8A6;--line:light-dark(#EDE2D6,#4A2A38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--wineBg);color:#FAF7F2;padding:26px max(5vw,20px) 32px;text-align:center}
+.brand{font:400 14px/1.3 'Source Sans 3',sans-serif;opacity:.85}
+h1{font:600 clamp(36px,9vw,50px)/1.08 Raleway,sans-serif;margin:10px 0 8px;text-wrap:balance}
+.top p{margin:0 auto;max-width:34ch;opacity:.9}
+.gold{width:56px;height:1px;background:var(--gold);margin:16px auto 0}
+main{max-width:600px;margin:0 auto;padding:0 18px 40px}
+.bar{height:3px;background:var(--line);border-radius:3px;margin:22px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.step{font-size:13px;color:var(--soft)}
+h2{font:600 clamp(24px,6vw,32px)/1.15 Raleway,sans-serif;margin:6px 0 6px;color:var(--wine);text-wrap:balance}
+.hint{color:var(--soft);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 10px}
+.row .at{display:block;margin-top:4px;color:var(--wine);font-size:14px}
+@media(max-width:370px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sw{appearance:none;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-size:13px;line-height:1.2;color:var(--ink);text-align:center}
+.sw b{display:block;width:100%;aspect-ratio:1/1.1;border-radius:12px 12px 4px 4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.09),0 2px 6px rgba(0,0,0,.08);position:relative;transition:transform .2s,box-shadow .2s}
+.sw[aria-pressed=true] b{transform:translateY(-4px);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold),0 8px 16px rgba(0,0,0,.16)}
+.sw[aria-pressed=true] b::after{content:"✓";position:absolute;right:6px;bottom:5px;width:22px;height:22px;border-radius:50%;background:#fff;color:#6E2337;font-size:13px;line-height:22px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw:focus-visible{outline:none}.sw:focus-visible b{outline:2px solid var(--wine);outline-offset:4px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{appearance:none;font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 20px;min-height:46px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--wineBg);color:#FAF7F2;border-color:var(--wineBg)}
+label.q{display:block;font-weight:500;margin:20px 0 8px}
+textarea,input[type=text]{width:100%;font:16px/1.5 'Source Sans 3',sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:100px;resize:vertical}
+textarea:focus,input:focus,.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.nav{display:flex;gap:12px;justify-content:space-between;margin-top:28px}
+.btn{appearance:none;font:500 16px 'Source Sans 3',sans-serif;border-radius:999px;padding:14px 26px;min-height:50px;cursor:pointer;border:1px solid var(--wineBg);background:var(--wineBg);color:#FAF7F2;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.ghost{background:transparent;color:var(--wine);border-color:var(--line)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.full{width:100%}
+.msg{min-height:22px;font-size:14px;color:var(--wine);margin-top:10px}
+.mini{display:flex;gap:6px;margin:4px 0 2px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--soft)}
+.mini span{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.mini em{font-style:normal;margin-inline-end:6px}
+.strip{display:flex;height:90px;border-radius:14px;overflow:hidden;margin:14px 0 6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.strip span{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px 10px;margin-top:14px}
+.res h3{font:600 19px/1.25 Raleway,sans-serif;margin:24px 0 4px;color:var(--wine)}
+.note{font-size:14px;color:var(--soft);margin:0 0 6px}
+.row{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.dot{flex:none;width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.row strong{display:block;font-weight:500}
+.row small{color:var(--soft);font-size:14px}
+.insight{border-inline-start:2px solid var(--gold);padding:4px 0 4px 16px;margin:22px 0 0}
+.quote{font:italic 500 20px/1.45 Raleway,sans-serif;color:var(--wine);text-align:center;margin:28px 6px;text-wrap:balance}
+.cta{background:var(--wineBg);color:#FAF7F2;border-radius:18px;padding:24px 20px}
+.cta h3{color:#FAF7F2;margin-top:0}
+.cta .btn{background:#FAF7F2;color:#6E2337;border-color:#FAF7F2}
+.cta .btn.ghost{background:transparent;color:#FAF7F2;border-color:rgba(247,240,230,.45)}
+.cta small{display:block;opacity:.85;font-size:14px;margin-top:10px}
+.stack{display:grid;gap:10px;margin-top:18px}
+#out{display:none;margin-top:12px;min-height:160px;font-size:14px}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:6px 18px 36px;line-height:1.6}
+.fade{animation:f .45s ease}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}.sw b,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Luciana Rossetto · Consultoria de Imagem</div>
+  <h1>Diário das Cores</h1>
+  <p>Um exercício de autoconhecimento pela cor. Leva cerca de 3 minutos.</p>
+  <div class="gold"></div>
+</header>
+<main id="app" aria-live="polite"></main>
+<footer>Luciana Rossetto · Consultora de imagem e estilo<br>Metodologia francesa | +20 anos no corporativo<br>Elegância não é sorte, é método.</footer>
+<script>
+{
+// Número de WhatsApp da Luciana (somente dígitos, com 55 e DDD). Vazio: o botão de WhatsApp fica oculto.
+const WHATS = '5511999683011';
+
+const C = [
+  ['branco','Branco','#FFFFFF','luminosidade, clareza e transparência. Está ligado à honestidade e à paz; quando opaco, comunica status e, quando intenso, modernidade','pode transmitir passividade e distanciamento'],
+  ['bege','Bege','#D8C3A5','simplicidade, serenidade e discrição. Como neutro, comunica diplomacia e elegância e combina com facilidade, em um papel de apoio','pode transmitir pouca ousadia e falta de expressividade'],
+  ['cinza','Cinza','#8E8E8E','maturidade, concentração e reflexão. É neutro e diplomático, valoriza a cor que o acompanha e hoje também quebra padrões ligados à juventude','pode soar sem força, conformista ou monótono'],
+  ['preto','Preto','#1A1A1A','mistério, individualidade e discrição. Comunica autoridade, poder e imponência; em tecidos opacos é mais formal e, em materiais com brilho, mais sensual','pode transmitir rigidez'],
+  ['marrom','Marrom','#5C3A24','aconchego, simplicidade e capacidade de adaptação. Traduz um senso realista, de pé no chão, e um espírito generoso','pode ser lido como passividade e conformismo, com menos força de liderança no mundo dos negócios'],
+  ['prata','Prata','linear-gradient(135deg,#f1f1f1,#b9b9b9 45%,#e6e6e6 60%,#9e9e9e)','modernidade, tecnologia e futuro. É uma cor dinâmica, veloz e de vanguarda','pode parecer distante e pouco acessível'],
+  ['dourado','Dourado','linear-gradient(135deg,#f6e3a1,#c99a3b 45%,#f3d98a 60%,#a97c27)','beleza, brilho e orgulho. Está ligado ao ouro, ao luxo, à riqueza e à sorte','pode soar como ostentação e deslumbramento'],
+  ['azulclaro','Azul claro','#A9CCE8','tranquilidade, frescor e introspecção. Convida ao silêncio e à reflexão','pode transmitir passividade e fragilidade'],
+  ['turquesa','Azul turquesa','#2FB3AE','liberdade de expressão. Convida a colocar em palavras aquilo que está no coração, com leveza','pode transmitir inquietação'],
+  ['marinho','Azul marinho','#1F2A44','confiança, credibilidade, racionalidade e inteligência. Comunica liderança, concentração e nobreza','pode criar formalidade demais e distanciamento'],
+  ['anil','Anil','#33358F','intuição, espiritualidade e introspecção. É um convite ao autoconhecimento e à mudança','pode levar ao excesso de introspecção e ao individualismo'],
+  ['violeta','Violeta','#6A2C91','dignidade e poder. Une o vermelho e o azul, por isso é ambivalente, e revela a intenção de se distinguir','pode soar pomposa quando usada sem intenção'],
+  ['lilas','Lilás','#C2A8D8','intuição e autopercepção. Traz calma, eleva o astral e, nos tons delicados, inspira romantismo','por ser pouco energética, pode transmitir apatia'],
+  ['rosaclaro','Rosa claro','#F2C4CE','delicadeza, sensibilidade e carinho. É uma cor leve e sonhadora','pode transmitir imaturidade e ingenuidade'],
+  ['pink','Rosa pink','#E0218A','força, ousadia e espírito fashion. É chamativa, disruptiva e pouco preocupada com a discrição','pode parecer preocupação excessiva com aparência e status'],
+  ['salmao','Salmão','#F4A38C','harmonia, positividade e amabilidade. Transmite calma e a busca por uma felicidade equilibrada','pode não ser a melhor escolha quando se quer transmitir energia e movimento'],
+  ['laranja','Laranja','#E8752A','energia, extroversão e socialização. Tão energética quanto o vermelho, porém menos agressiva, traduz um espírito jovial, original e inconformista','pode transmitir cansaço e instabilidade'],
+  ['vermelho','Vermelho','#B3202A','força, dinamismo, movimento e energia vital. Nos tons mais vivos remete à sensualidade e, nos escuros e opacos, ao poder; pode inspirar liderança','pode soar agressivo ou autoritário'],
+  ['amarelo','Amarelo','#F2C230','otimismo e iluminação. Carrega o simbolismo da luz do sol e do ouro e é uma cor alegre, revigorante e inovadora','pode transmitir instabilidade, insegurança e irritação'],
+  ['lima','Verde lima','#B5D334','alegria, bom humor e frescor. É um convite a uma vida nova e mais leve','pode transmitir agitação e estresse; nos tons muito claros, relaxamento demais'],
+  ['verde','Verde','#2E7D4F','equilíbrio e renovação, ao mesmo tempo relaxante e vigoroso. Está ligado à natureza, à prosperidade, ao espírito empreendedor e à esperança','pode transmitir desarmonia e estresse']
+];
+const byId = Object.fromEntries(C.map(c => [c[0], c]));
+const P = ['Confiante','Elegante','Acolhedora','Sofisticada','Serena','Marcante','Criativa','Leve'];
+
+const S = {nome:'', atrai:[], usa:[], evita:[], perc:[], r1:'', r2:'', futura:[], porque:''};
+const steps = [
+  {k:'intro'},
+  {k:'atrai', type:'sw', max:3, t:'Quais cores te atraem hoje?', h:'Sem pensar em regras ou combinações. Escolha até 3 cores que chamam o seu olhar agora.'},
+  {k:'usa', type:'sw', max:3, t:'Quais cores mais aparecem no seu guarda-roupa?', h:'Abra o armário na memória. Escolha até 3 cores que você mais veste no dia a dia.'},
+  {k:'evita', type:'sw', max:1, t:'Qual cor você evita usar?', h:'Aquela que você admira em outras mulheres, mas quase nunca coloca em você. Escolha 1.'},
+  {k:'perc', type:'chip', max:2, t:'Como você quer ser percebida ao entrar em um ambiente?', h:'Escolha até 2 palavras.'},
+  {k:'reflexao', type:'text'},
+  {k:'futura', type:'sw', max:1, t:'A cor da mulher que você está se tornando', h:'Se uma única cor pudesse representar quem você quer ser daqui para frente, qual seria?', extra:true},
+  {k:'res'}
+];
+const TOTAL = steps.length - 2;
+let i = 0;
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const names = ids => ids.map(id => byId[id][1]).join(', ');
+const minis = ids => ids.map(id => `<span style="background:${byId[id][2]}" title="${byId[id][1]}"></span>`).join('');
+
+function head(){
+  return `<div class="bar"><i style="width:${Math.round(i / TOTAL * 100)}%"></i></div><div class="step">Etapa ${i} de ${TOTAL}</div>`;
+}
+function valid(){
+  const s = steps[i];
+  return (s.type === 'sw' || s.type === 'chip') ? S[s.k].length > 0 : true;
+}
+function nav(){
+  return `<div class="nav"><button class="btn ghost" data-a="back">Voltar</button><button class="btn" data-a="next" ${valid() ? '' : 'disabled'}>${i === TOTAL ? 'Ver meu diário' : 'Continuar'}</button></div><div class="msg" id="msg"></div>`;
+}
+function msg(t){ const m = document.getElementById('msg'); if (m) m.textContent = t; }
+function nextBtn(){ const n = app.querySelector('[data-a=next]'); if (n) n.disabled = !valid(); }
+
+function summary(){
+  const L = [];
+  L.push('Olá, Luciana! Fiz o Diário das Cores.');
+  L.push('');
+  if (S.nome.trim()) L.push('Nome: ' + S.nome.trim());
+  L.push('Cores que me atraem: ' + names(S.atrai));
+  L.push('Cores que mais uso: ' + names(S.usa));
+  L.push('Cor que evito: ' + names(S.evita));
+  L.push('Quero ser percebida como: ' + S.perc.join(' e ').toLowerCase());
+  L.push('A cor da mulher que estou me tornando: ' + names(S.futura));
+  if (S.porque.trim()) L.push('Por quê: ' + S.porque.trim());
+  if (S.r1.trim()) L.push('Sobre o que me atrai e o que uso: ' + S.r1.trim());
+  if (S.r2.trim()) L.push('Sobre a cor que evito: ' + S.r2.trim());
+  L.push('');
+  L.push('Quero saber mais sobre a análise de coloração pessoal.');
+  return L.join('\n');
+}
+
+function rows(ids){
+  return ids.map(id => { const c = byId[id];
+    return `<div class="row"><span class="dot" style="background:${c[2]}"></span><div><strong>${c[1]}</strong><small>Na psicologia das cores, comunica ${c[3]}.<span class="at">Em excesso: ${c[4]}.</span></small></div></div>`;
+  }).join('');
+}
+
+function result(){
+  const nome = S.nome.trim();
+  const over = S.atrai.filter(x => S.usa.includes(x));
+  let ins;
+  if (over.length === S.atrai.length) ins = 'Existe coerência entre o que te atrai e o que você veste. Sua imagem já conversa com a sua essência. O próximo passo é descobrir como essas cores podem trabalhar ainda mais a seu favor.';
+  else if (over.length > 0) ins = 'Parte do que te atrai já está no seu guarda-roupa, e parte ainda espera espaço. Repare nas cores que você escolheu, mas não usa: elas podem estar mostrando um lado seu que ainda não aparece.';
+  else ins = 'As cores que te atraem ainda não aparecem no seu guarda-roupa. Essa distância é um convite: talvez exista uma parte sua que você admira, mas ainda não deixou aparecer.';
+  const f = S.futura[0];
+  let ins2 = '';
+  if (S.evita.includes(f)) ins2 = 'Repare: a cor que você evita é a mesma que escolheu para a mulher que está se tornando. Vale olhar com carinho para esse desejo.';
+  else if (!S.usa.includes(f)) ins2 = 'A cor da mulher que você está se tornando ainda não faz parte do seu dia a dia. Talvez seja a hora de abrir espaço para ela.';
+  else ins2 = 'A cor da mulher que você está se tornando já está com você. O caminho é usá-la com mais intenção.';
+  const all = [...new Set([...S.atrai, ...S.usa, ...S.futura])];
+  const wa = WHATS ? `<a class="btn full" href="https://wa.me/${WHATS}?text=${encodeURIComponent(summary())}" target="_blank" rel="noopener">Enviar meu diário para a Luciana</a>` : '';
+  return `<div class="fade res">
+    <div class="bar"><i style="width:100%"></i></div>
+    <h2 style="margin-top:14px">${nome ? esc(nome) + ', este' : 'Este'} é o seu Diário das Cores</h2>
+    <div class="strip">${all.map(id => `<span style="background:${byId[id][2]}"></span>`).join('')}</div>
+    <p class="note">As leituras abaixo seguem a psicologia das cores da metodologia francesa de consultoria de imagem. São associações simbólicas, um ponto de partida para a sua reflexão.</p>
+    <h3>O que te atrai</h3><div class="card">${rows(S.atrai)}</div>
+    <h3>O que você mais veste</h3><div class="card">${rows(S.usa)}</div>
+    <h3>A cor que você evita</h3><div class="card">${rows(S.evita)}</div>
+    <h3>Como você quer ser percebida</h3><p style="margin:4px 0 0">${S.perc.join(' e ')}</p>
+    <h3>A cor da mulher que você está se tornando</h3><div class="card">${rows(S.futura)}${S.porque.trim() ? `<p style="margin:0 0 10px;font-style:italic">“${esc(S.porque.trim())}”</p>` : ''}</div>
+    <div class="insight"><p style="margin:0 0 10px">${ins}</p><p style="margin:0">${ins2}</p></div>
+    <p class="quote">Sua essência escolhe as cores que você ama. Seu rosto revela as cores que te iluminam. Reconhecer quem você é vem antes de escolher o que vestir: esse é o primeiro movimento do Método Ponto de Luz.</p>
+    <div class="cta">
+      <h3>Quer descobrir as cores que iluminam o seu rosto?</h3>
+      <p style="margin:0">Nem toda cor que a gente ama valoriza a nossa pele. A análise de coloração pessoal mostra quais tons conversam com o seu subtom, o seu contraste e a sua profundidade, para você usar a sua essência a seu favor.</p>
+      <div class="stack">
+        ${wa}
+        <button class="btn ${WHATS ? 'ghost' : ''} full" data-a="copy">Copiar minhas respostas</button>
+        <button class="btn ghost full" data-a="restart">Refazer o diário</button>
+      </div>
+      ${WHATS ? '' : '<small>Copie as suas respostas e envie para a Luciana no direct do Instagram.</small>'}
+      <textarea id="out" readonly aria-label="Suas respostas"></textarea>
+      <div class="msg" id="msg" style="color:#FAF7F2"></div>
+    </div>
+  </div>`;
+}
+
+function render(){
+  const s = steps[i];
+  let h = '';
+  if (s.k === 'intro') {
+    h = `<div class="fade" style="padding-top:10px">
+      <p class="quote">Antes de escolher a roupa, escolha a mulher que você quer mostrar.</p>
+      <p>As cores que escolhemos contam muito sobre quem somos, sobre o que mostramos e sobre o que ainda guardamos. Responda com sinceridade: aqui não existe resposta certa.</p>
+      <label class="q" for="nome">Como posso te chamar?</label>
+      <input type="text" id="nome" autocomplete="given-name" placeholder="Seu primeiro nome" value="${esc(S.nome)}">
+      <div class="nav"><button class="btn full" data-a="next">Começar</button></div></div>`;
+  } else if (s.type === 'sw') {
+    h = `<div class="fade">${head()}<h2>${s.t}</h2><p class="hint">${s.h}</p>
+      <div class="grid">${C.map(c => `<button class="sw" data-v="${c[0]}" aria-pressed="${S[s.k].includes(c[0])}"><b style="background:${c[2]}"></b>${c[1]}</button>`).join('')}</div>
+      ${s.extra ? `<label class="q" for="porque">Por quê?</label><textarea id="porque" placeholder="Escreva com as suas palavras">${esc(S.porque)}</textarea>` : ''}
+      ${nav()}</div>`;
+  } else if (s.type === 'chip') {
+    h = `<div class="fade">${head()}<h2>${s.t}</h2><p class="hint">${s.h}</p>
+      <div class="chips">${P.map(p => `<button class="chip" data-v="${p}" aria-pressed="${S.perc.includes(p)}">${p}</button>`).join('')}</div>${nav()}</div>`;
+  } else if (s.type === 'text') {
+    h = `<div class="fade">${head()}<h2>Agora, olhe para as suas escolhas</h2>
+      <p class="hint">Responder é opcional, mas escrever ajuda a enxergar o que a gente sente.</p>
+      <div class="mini"><em>Te atraem</em>${minis(S.atrai)}</div>
+      <div class="mini"><em>Você mais usa</em>${minis(S.usa)}</div>
+      <label class="q" for="r1">As cores que te atraem e as que você mais usa conversam entre si ou estão distantes? O que você acha que explica isso?</label>
+      <textarea id="r1">${esc(S.r1)}</textarea>
+      <div class="mini" style="margin-top:22px"><em>Você evita</em>${minis(S.evita)}</div>
+      <label class="q" for="r2">Pense na cor que você evita. O que mudaria se você se permitisse usá-la?</label>
+      <textarea id="r2">${esc(S.r2)}</textarea>${nav()}</div>`;
+  } else {
+    h = result();
+  }
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+app.addEventListener('input', e => {
+  const id = e.target.id;
+  if (id === 'nome' || id === 'r1' || id === 'r2' || id === 'porque') S[id] = e.target.value;
+});
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const s = steps[i];
+  if (b.dataset.v) {
+    const arr = S[s.k], v = b.dataset.v, at = arr.indexOf(v);
+    if (at > -1) arr.splice(at, 1);
+    else if (s.max === 1) { arr.length = 0; arr.push(v); app.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', 'false')); }
+    else if (arr.length >= s.max) { msg(`Você pode escolher até ${s.max}. Desmarque uma para trocar.`); return; }
+    else arr.push(v);
+    b.setAttribute('aria-pressed', String(arr.includes(v)));
+    msg(''); nextBtn();
+    return;
+  }
+  const a = b.dataset.a;
+  if (a === 'next' && valid()) { i++; render(); }
+  else if (a === 'back' && i > 0) { i--; render(); }
+  else if (a === 'restart') { Object.assign(S, {atrai:[], usa:[], evita:[], perc:[], r1:'', r2:'', futura:[], porque:''}); i = 1; render(); }
+  else if (a === 'copy') {
+    const t = summary();
+    const fallback = () => { const o = document.getElementById('out'); o.value = t; o.style.display = 'block'; o.focus(); o.select(); msg('Selecione o texto acima e copie.'); };
+    try {
+      navigator.clipboard.writeText(t).then(() => msg('Respostas copiadas. Agora é só colar na conversa com a Luciana.'), fallback);
+    } catch (err) { fallback(); }
+  }
+});
+
+render();
+}
+</script>
+</body>
+</html>
